@@ -12,9 +12,9 @@
   };
 
   const KL_SHORT = {
-    2: "Kl. 2 · Storby (Trondheim)",
-    3: "Kl. 3 · Omland (3)",
-    4: "Kl. 4 · Regionsenter (7)",
+    2: "Kl. 2 · Svært sentral (Trondheim)",
+    3: "Kl. 3 · Mer sentral (3)",
+    4: "Kl. 4 · Middels sentral (7)",
     5: "Kl. 5 · Mindre sentral (14)",
     6: "Kl. 6 · Minst sentral (13)",
   };
@@ -482,9 +482,9 @@
       }
 
       const klTitles = {
-        2: "Kl. 2 · Storby (1)",
-        3: "Kl. 3 · Byomland (3)",
-        4: "Kl. 4 · Regionsenter (7)",
+        2: "Kl. 2 · Svært sentral (1)",
+        3: "Kl. 3 · Mer sentral (3)",
+        4: "Kl. 4 · Middels sentral (7)",
         5: "Kl. 5 · Mindre sentral (14)",
         6: "Kl. 6 · Minst sentral (13)",
       };

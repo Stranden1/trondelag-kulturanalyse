@@ -38,17 +38,17 @@ Alle rådata lastes ned direkte fra SSBs API i JSON-stat2-format og loggføres m
 
 ## 4. Sentrale tolkningsforbehold
 
-1. **Smådriftsulemper og kraftinntekter:** Høye netto driftsutgifter til kultur per innbygger i små distriktskommuner skyldes faste driftskostnader fordelt på få innbyggere og ulikt inntektsgrunnlag – ikke automatisk bredere eller bedre kulturtilbud.
-2. **Kombinasjonsbibliotek:** Svært høye besøkstall per innbygger (f.eks. Meråker 24,9 og Tydal 21,8) forekommer ofte der folkebiblioteket er samlokalisert med skole eller kulturhus, slik at elevtrafikk inngår i besøkstelleren.
-3. **Løpende kroner:** KOSTRA-utgifter 2020–2025 er gjengitt i nominelle (løpende) kroner. En ren realbudsjettanalyse bør deflatere med SSBs kommunale deflator.
-4. **Hva KOSTRA ikke fanger opp:** Offentlige driftsutgifter og besøkstall sier lite om frivillig sektor, uformelle møteplasser, profesjonelt kunstliv, sosiale barrierer (økonomi/transport) og opplevd kvalitet.
+1. **Bredt kulturbegrep, smådriftsulemper og kraftinntekter:** KOSTRAs «kultursektoren» (`KOSdriftinnb0000`) omfatter normalt også idrett og kommunale idretts- og kulturbygg – ikke bare allmenn kultur (`KOSdriftallmenni0000`). Høye netto driftsutgifter per innbygger i små distriktskommuner skyldes dessuten faste driftskostnader fordelt på få innbyggere og ulikt inntektsgrunnlag – ikke automatisk bredere eller bedre kulturtilbud.
+2. **Definisjonsforbehold for både bibliotek og kulturskole:** Svært høye bibliotekbesøk per innbygger (f.eks. Meråker 24,9 og Tydal 21,8) forekommer ofte ved kombinasjonsbibliotek (skole + folkebibliotek). Tilsvarende bør svært høye kulturskoleandeler (f.eks. Holtålen 53,2 %) kontrolleres for gruppetilbud i skoletid/SFO eller interkommunale ordninger, og 0,0 % venteliste må sjekkes for om det betyr «ingen kø» eller «ingen venteliste ført».
+3. **Pandemiår og pris- og lønnsvekst:** Startåret **2020 er et pandemiår for alle tidsserier**, ikke bare bibliotekbesøk. KOSTRA-utgifter 2020–2025 er gjengitt i løpende kroner og må justeres for pris- og lønnsvekst (SSBs kommunale deflator) ved en ren realbudsjettanalyse.
+4. **Hva KOSTRA ikke fanger opp:** Offentlige driftsutgifter og besøkstall sier lite om **sørsamisk kultur**, frivillig sektor, uformelle møteplasser, profesjonelt kunstliv, sosiale barrierer (økonomi/transport), opplevd kvalitet og framtidige **befolkningsframskrivinger**.
 
 ---
 
 ## 5. Anbefalt utvidelse mot årlig statussak og kultur-dashboard (revidert kulturlov)
 
-Revidert kulturlov (1. juli 2025) lovfester plikten til en skriftlig oversikt over **status og utviklingsbehov** på kulturfeltet (§ 4), samtidig som prinsippet om **armlengdes avstand** (§ 2 a) flytter politisk styring fra enkelttildelinger til overordnede mål, strategier og budsjetter. For å gå fra deskriptiv kommunestatistikk til en komplett årlig statusoversikt og beslutningsstøtte for regional kulturpolitikk i Trøndelag bør dette rammeverket kobles mot:
-- **Fylkeskommunale virkemiddeldata:** Geografisk og tematisk oversikt over regionale tilskuddsordninger, Den kulturelle skolesekken (DKS), Ung kultur møtes (UKM), Fylkesmusikerne og profesjonelle kulturinstitusjoner.
-- **Norsk kulturindeks (Telemarksforsking):** Bredere mål på kunst-, musikk-, scene-, museum- og frivillighetsaktivitet.
-- **Ungdata / HUNT:** Ungdoms egenopplevde kulturdeltakelse, trivsel og sosioøkonomiske barrierer for deltakelse.
-- **Kvalitativ datainnsamling:** Målrettede intervjuer med kulturskoleledere og kulturansvarlige i både køkommuner (f.eks. Inderøy, Steinkjer, Trondheim) og kommuner med kraftig barnetallsfall (f.eks. Holtålen, Høylandet) for å forstå *årsakene* bak tallene.
+Revidert kulturlov (1. juli 2025) forankrer formålet om *«eit ope og opplyst offentleg ordskifte»* (§ 1), avgrenser politisk instruksjonsmyndighet ved avgjørelser som i hovedsak bygger på kunst- eller kulturfaglig skjønn (§ 2 a), og lovfester plikten til en skriftlig oversikt over **status og utviklingsbehov** knyttet til planarbeidet etter plan- og bygningsloven kap. 8 og 11 (§ 4). I Trøndelag har fylkestinget i tillegg vedtatt en årlig statussak for Hovedutvalg for kultur (FT-sak 142/25), og retningslinjene for *Regionalt kulturfond Trøndelag* (13.6.2025) krever politisk behandlet § 4-oversikt fra søkerkommuner. For å gå fra deskriptiv kommunestatistikk til en komplett statusoversikt og beslutningsstøtte bør dette rammeverket kobles mot:
+- **Felles § 4-faktaark til kommunene:** Standardiserte kommunefaktaark fra 38-kommunersmodellen (pluss nøkkeltall for andel kommuner med politisk behandlet § 4-oversikt).
+- **Fylkeskommunale virkemiddeldata:** Geografisk og tematisk oversikt over regionale tilskuddsordninger, profesjonelle kulturinstitusjoner, Fylkesmusikerne, DKS, UKM, fylkesbiblioteket og sørsamisk kultur.
+- **Norsk kulturindeks, Ungdata og befolkningsframskrivinger:** Bredere mål på kunst-, musikk-, scene-, museum- og frivillighetsaktivitet, ungdoms opplevde barrierer samt SSBs framskrivinger for barn 6–15 år.
+- **Kvalitativ datainnsamling:** Målrettede samtaler med kulturskoleledere og kulturansvarlige i både kommuner med lav deltakelse, høy kø (på tvers av sentralitetsklasser) og kraftig barnetallsfall for å forstå *årsakene* bak tallene.
