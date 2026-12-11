@@ -1,0 +1,742 @@
+{
+  "fetched_at_utc": "2026-12-10T15:56:52.650249+00:00",
+  "municipalities_count": 38,
+  "municipalities": [
+    {
+      "code": "5001",
+      "name": "Trondheim - Tråante"
+    },
+    {
+      "code": "5006",
+      "name": "Steinkjer - Stïentje"
+    },
+    {
+      "code": "5007",
+      "name": "Namsos - Nåavmesjenjaelmie"
+    },
+    {
+      "code": "5014",
+      "name": "Frøya"
+    },
+    {
+      "code": "5020",
+      "name": "Osen"
+    },
+    {
+      "code": "5021",
+      "name": "Oppdal"
+    },
+    {
+      "code": "5022",
+      "name": "Rennebu"
+    },
+    {
+      "code": "5025",
+      "name": "Røros - Rosse"
+    },
+    {
+      "code": "5026",
+      "name": "Holtålen"
+    },
+    {
+      "code": "5027",
+      "name": "Midtre Gauldal"
+    },
+    {
+      "code": "5028",
+      "name": "Melhus"
+    },
+    {
+      "code": "5029",
+      "name": "Skaun"
+    },
+    {
+      "code": "5031",
+      "name": "Malvik"
+    },
+    {
+      "code": "5032",
+      "name": "Selbu"
+    },
+    {
+      "code": "5033",
+      "name": "Tydal"
+    },
+    {
+      "code": "5034",
+      "name": "Meråker"
+    },
+    {
+      "code": "5035",
+      "name": "Stjørdal"
+    },
+    {
+      "code": "5036",
+      "name": "Frosta"
+    },
+    {
+      "code": "5037",
+      "name": "Levanger"
+    },
+    {
+      "code": "5038",
+      "name": "Verdal"
+    },
+    {
+      "code": "5041",
+      "name": "Snåase - Snåsa"
+    },
+    {
+      "code": "5042",
+      "name": "Lierne"
+    },
+    {
+      "code": "5043",
+      "name": "Raarvihke - Røyrvik"
+    },
+    {
+      "code": "5044",
+      "name": "Namsskogan"
+    },
+    {
+      "code": "5045",
+      "name": "Grong"
+    },
+    {
+      "code": "5046",
+      "name": "Høylandet"
+    },
+    {
+      "code": "5047",
+      "name": "Overhalla"
+    },
+    {
+      "code": "5049",
+      "name": "Flatanger"
+    },
+    {
+      "code": "5052",
+      "name": "Leka"
+    },
+    {
+      "code": "5053",
+      "name": "Inderøy"
+    },
+    {
+      "code": "5054",
+      "name": "Indre Fosen"
+    },
+    {
+      "code": "5055",
+      "name": "Heim"
+    },
+    {
+      "code": "5056",
+      "name": "Hitra"
+    },
+    {
+      "code": "5057",
+      "name": "Ørland"
+    },
+    {
+      "code": "5058",
+      "name": "Åfjord"
+    },
+    {
+      "code": "5059",
+      "name": "Orkland"
+    },
+    {
+      "code": "5060",
+      "name": "Nærøysund"
+    },
+    {
+      "code": "5061",
+      "name": "Rindal"
+    }
+  ],
+  "sources": {
+    "ssb_13135": {
+      "table_id": "13135",
+      "description": "Utvalgte nøkkeltall for kultur (KOSTRA)",
+      "url": "https://data.ssb.no/api/v0/no/table/13135",
+      "updated": "2026-06-15T06:00:00Z",
+      "label": "13135: Utvalgte nøkkeltall for kultur, etter region, statistikkvariabel og år",
+      "size": [
+        40,
+        11,
+        6
+      ],
+      "bytes": 20534,
+      "sha256": "af4d60d4963658a1bc9e94fddaa36a91da483c52ddccebb7469ffb9b6ac9b0a6",
+      "query": {
+        "query": [
+          {
+            "code": "KOKkommuneregion0000",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "5001",
+                "5006",
+                "5007",
+                "5014",
+                "5020",
+                "5021",
+                "5022",
+                "5025",
+                "5026",
+                "5027",
+                "5028",
+                "5029",
+                "5031",
+                "5032",
+                "5033",
+                "5034",
+                "5035",
+                "5036",
+                "5037",
+                "5038",
+                "5041",
+                "5042",
+                "5043",
+                "5044",
+                "5045",
+                "5046",
+                "5047",
+                "5049",
+                "5052",
+                "5053",
+                "5054",
+                "5055",
+                "5056",
+                "5057",
+                "5058",
+                "5059",
+                "5060",
+                "5061",
+                "EKA50",
+                "EAK"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      }
+    },
+    "ssb_14523": {
+      "table_id": "14523",
+      "description": "Kulturskoler - Tjenestetall (KOSTRA)",
+      "url": "https://data.ssb.no/api/v0/no/table/14523",
+      "updated": "2026-03-16T07:00:00Z",
+      "label": "14523: Kulturskoler - Tjenestetall, etter region, statistikkvariabel og år",
+      "size": [
+        40,
+        9,
+        6
+      ],
+      "bytes": 14901,
+      "sha256": "b84dbd0b8a6d0c3415195d98bab165570cccb00cce483f7720d1297a5d172861",
+      "query": {
+        "query": [
+          {
+            "code": "KOKkommuneregion0000",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "5001",
+                "5006",
+                "5007",
+                "5014",
+                "5020",
+                "5021",
+                "5022",
+                "5025",
+                "5026",
+                "5027",
+                "5028",
+                "5029",
+                "5031",
+                "5032",
+                "5033",
+                "5034",
+                "5035",
+                "5036",
+                "5037",
+                "5038",
+                "5041",
+                "5042",
+                "5043",
+                "5044",
+                "5045",
+                "5046",
+                "5047",
+                "5049",
+                "5052",
+                "5053",
+                "5054",
+                "5055",
+                "5056",
+                "5057",
+                "5058",
+                "5059",
+                "5060",
+                "5061",
+                "EKA50",
+                "EAK"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      }
+    },
+    "ssb_14524": {
+      "table_id": "14524",
+      "description": "Kulturskoler - Økonomitall (KOSTRA)",
+      "url": "https://data.ssb.no/api/v0/no/table/14524",
+      "updated": "2026-06-15T06:00:00Z",
+      "label": "14524: Kulturskoler - Økonomitall, etter region, statistikkvariabel og år",
+      "size": [
+        40,
+        3,
+        6
+      ],
+      "bytes": 8336,
+      "sha256": "76ca98b48d30d7ae143ceda8369c7ad44a64ecbfa553953669033c6a4aa12770",
+      "query": {
+        "query": [
+          {
+            "code": "KOKkommuneregion0000",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "5001",
+                "5006",
+                "5007",
+                "5014",
+                "5020",
+                "5021",
+                "5022",
+                "5025",
+                "5026",
+                "5027",
+                "5028",
+                "5029",
+                "5031",
+                "5032",
+                "5033",
+                "5034",
+                "5035",
+                "5036",
+                "5037",
+                "5038",
+                "5041",
+                "5042",
+                "5043",
+                "5044",
+                "5045",
+                "5046",
+                "5047",
+                "5049",
+                "5052",
+                "5053",
+                "5054",
+                "5055",
+                "5056",
+                "5057",
+                "5058",
+                "5059",
+                "5060",
+                "5061",
+                "EKA50",
+                "EAK"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      }
+    },
+    "ssb_11758": {
+      "table_id": "11758",
+      "description": "Aktivitet i folkebibliotek (KOSTRA)",
+      "url": "https://data.ssb.no/api/v0/no/table/11758",
+      "updated": "2026-06-15T06:00:00Z",
+      "label": "11758: Aktivitet i folkebibliotek, etter region, statistikkvariabel og år",
+      "size": [
+        40,
+        4,
+        6
+      ],
+      "bytes": 8982,
+      "sha256": "f6d3664eccd4fac15fb173268b4207cf36a7bce00dbf47df4652acd58eb2fd4b",
+      "query": {
+        "query": [
+          {
+            "code": "KOKkommuneregion0000",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "5001",
+                "5006",
+                "5007",
+                "5014",
+                "5020",
+                "5021",
+                "5022",
+                "5025",
+                "5026",
+                "5027",
+                "5028",
+                "5029",
+                "5031",
+                "5032",
+                "5033",
+                "5034",
+                "5035",
+                "5036",
+                "5037",
+                "5038",
+                "5041",
+                "5042",
+                "5043",
+                "5044",
+                "5045",
+                "5046",
+                "5047",
+                "5049",
+                "5052",
+                "5053",
+                "5054",
+                "5055",
+                "5056",
+                "5057",
+                "5058",
+                "5059",
+                "5060",
+                "5061",
+                "EKA50",
+                "EAK"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      }
+    },
+    "ssb_11342": {
+      "table_id": "11342",
+      "description": "Areal og befolkning",
+      "url": "https://data.ssb.no/api/v0/no/table/11342",
+      "updated": "2026-02-27T07:00:00Z",
+      "label": "11342: Areal og befolkning, etter region, statistikkvariabel og år",
+      "size": [
+        40,
+        4,
+        7
+      ],
+      "bytes": 8970,
+      "sha256": "0867bd01c8d14d2f842eacc4e742fc9153560f3932ea19237578e6971daf1141",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "5001",
+                "5006",
+                "5007",
+                "5014",
+                "5020",
+                "5021",
+                "5022",
+                "5025",
+                "5026",
+                "5027",
+                "5028",
+                "5029",
+                "5031",
+                "5032",
+                "5033",
+                "5034",
+                "5035",
+                "5036",
+                "5037",
+                "5038",
+                "5041",
+                "5042",
+                "5043",
+                "5044",
+                "5045",
+                "5046",
+                "5047",
+                "5049",
+                "5052",
+                "5053",
+                "5054",
+                "5055",
+                "5056",
+                "5057",
+                "5058",
+                "5059",
+                "5060",
+                "5061",
+                "50",
+                "0"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      }
+    },
+    "ssb_07459": {
+      "table_id": "07459",
+      "description": "Befolkning etter alder og kjønn",
+      "url": "https://data.ssb.no/api/v0/no/table/07459",
+      "updated": "2026-02-25T07:00:00Z",
+      "label": "07459: Befolkning, etter region, kjønn, alder, statistikkvariabel og år",
+      "size": [
+        40,
+        2,
+        106,
+        1,
+        7
+      ],
+      "bytes": 178739,
+      "sha256": "a9bc092f18b5988ac8448871104be9df5fc222663290f2e2f6e169a3312a2a12",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "5001",
+                "5006",
+                "5007",
+                "5014",
+                "5020",
+                "5021",
+                "5022",
+                "5025",
+                "5026",
+                "5027",
+                "5028",
+                "5029",
+                "5031",
+                "5032",
+                "5033",
+                "5034",
+                "5035",
+                "5036",
+                "5037",
+                "5038",
+                "5041",
+                "5042",
+                "5043",
+                "5044",
+                "5045",
+                "5046",
+                "5047",
+                "5049",
+                "5052",
+                "5053",
+                "5054",
+                "5055",
+                "5056",
+                "5057",
+                "5058",
+                "5059",
+                "5060",
+                "5061",
+                "50",
+                "0"
+              ]
+            }
+          },
+          {
+            "code": "Kjonn",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1",
+                "2"
+              ]
+            }
+          },
+          {
+            "code": "Alder",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "Personer1"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      }
+    },
+    "klass_sentralitet": {
+      "description": "KLASS korrespondanse Kommuner (131) -> Sentralitet (128) per 2025-01-01",
+      "url": "https://data.ssb.no/api/klass/v1/classifications/131/correspondsAt.json?targetClassificationId=128&date=2025-01-01",
+      "item_count": 357,
+      "bytes": 52745,
+      "sha256": "c9e2cf7e360995076380d6ae0eadca6804a9e79017dcabfb493804ce9f87f3e7"
+    }
+  }
+}

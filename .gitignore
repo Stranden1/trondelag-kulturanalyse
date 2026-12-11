@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+rapport/claude_review_prompt.md
+rapport/soknad_*.md

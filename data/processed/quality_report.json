@@ -1,0 +1,463 @@
+{
+  "municipalities_expected": 38,
+  "municipalities_found": 38,
+  "years": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "population_table_crosscheck_mismatches": 0,
+  "coverage_by_year": {
+    "2020": {
+      "kultur_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kultur_andel_drift_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_besok_per_innb": {
+        "present": 35,
+        "total": 38,
+        "missing_count": 3,
+        "missing_municipalities": [
+          "Midtre Gauldal",
+          "Meråker",
+          "Leka"
+        ]
+      },
+      "bibliotek_utlaan_per_innb": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_arrangementer": {
+        "present": 37,
+        "total": 38,
+        "missing_count": 1,
+        "missing_municipalities": [
+          "Osen"
+        ]
+      },
+      "kulturskole_andel_6_15_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_venteliste_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_netto_per_6_15_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kino_besok_per_forestilling": {
+        "present": 30,
+        "total": 38,
+        "missing_count": 8,
+        "missing_municipalities": [
+          "Malvik",
+          "Levanger",
+          "Lierne",
+          "Namsskogan",
+          "Høylandet",
+          "Overhalla",
+          "Leka",
+          "Inderøy"
+        ]
+      }
+    },
+    "2021": {
+      "kultur_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kultur_andel_drift_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_besok_per_innb": {
+        "present": 35,
+        "total": 38,
+        "missing_count": 3,
+        "missing_municipalities": [
+          "Holtålen",
+          "Midtre Gauldal",
+          "Inderøy"
+        ]
+      },
+      "bibliotek_utlaan_per_innb": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_arrangementer": {
+        "present": 37,
+        "total": 38,
+        "missing_count": 1,
+        "missing_municipalities": [
+          "Osen"
+        ]
+      },
+      "kulturskole_andel_6_15_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_venteliste_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_netto_per_6_15_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kino_besok_per_forestilling": {
+        "present": 29,
+        "total": 38,
+        "missing_count": 9,
+        "missing_municipalities": [
+          "Malvik",
+          "Meråker",
+          "Levanger",
+          "Lierne",
+          "Namsskogan",
+          "Høylandet",
+          "Overhalla",
+          "Leka",
+          "Inderøy"
+        ]
+      }
+    },
+    "2022": {
+      "kultur_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kultur_andel_drift_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_besok_per_innb": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_utlaan_per_innb": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_arrangementer": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_andel_6_15_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_venteliste_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_netto_per_6_15_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kino_besok_per_forestilling": {
+        "present": 30,
+        "total": 38,
+        "missing_count": 8,
+        "missing_municipalities": [
+          "Malvik",
+          "Meråker",
+          "Levanger",
+          "Lierne",
+          "Namsskogan",
+          "Overhalla",
+          "Leka",
+          "Inderøy"
+        ]
+      }
+    },
+    "2023": {
+      "kultur_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kultur_andel_drift_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_besok_per_innb": {
+        "present": 37,
+        "total": 38,
+        "missing_count": 1,
+        "missing_municipalities": [
+          "Åfjord"
+        ]
+      },
+      "bibliotek_utlaan_per_innb": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_arrangementer": {
+        "present": 37,
+        "total": 38,
+        "missing_count": 1,
+        "missing_municipalities": [
+          "Osen"
+        ]
+      },
+      "kulturskole_andel_6_15_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_venteliste_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_netto_per_6_15_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kino_besok_per_forestilling": {
+        "present": 31,
+        "total": 38,
+        "missing_count": 7,
+        "missing_municipalities": [
+          "Malvik",
+          "Meråker",
+          "Levanger",
+          "Namsskogan",
+          "Overhalla",
+          "Leka",
+          "Inderøy"
+        ]
+      }
+    },
+    "2024": {
+      "kultur_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kultur_andel_drift_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_besok_per_innb": {
+        "present": 37,
+        "total": 38,
+        "missing_count": 1,
+        "missing_municipalities": [
+          "Åfjord"
+        ]
+      },
+      "bibliotek_utlaan_per_innb": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_arrangementer": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_andel_6_15_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_venteliste_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_netto_per_6_15_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kino_besok_per_forestilling": {
+        "present": 30,
+        "total": 38,
+        "missing_count": 8,
+        "missing_municipalities": [
+          "Malvik",
+          "Meråker",
+          "Levanger",
+          "Namsskogan",
+          "Høylandet",
+          "Overhalla",
+          "Leka",
+          "Inderøy"
+        ]
+      }
+    },
+    "2025": {
+      "kultur_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kultur_andel_drift_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_netto_per_innb_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "bibliotek_besok_per_innb": {
+        "present": 36,
+        "total": 38,
+        "missing_count": 2,
+        "missing_municipalities": [
+          "Indre Fosen",
+          "Åfjord"
+        ]
+      },
+      "bibliotek_utlaan_per_innb": {
+        "present": 37,
+        "total": 38,
+        "missing_count": 1,
+        "missing_municipalities": [
+          "Inderøy"
+        ]
+      },
+      "bibliotek_arrangementer": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_andel_6_15_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_venteliste_pct": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kulturskole_netto_per_6_15_kr": {
+        "present": 38,
+        "total": 38,
+        "missing_count": 0,
+        "missing_municipalities": []
+      },
+      "kino_besok_per_forestilling": {
+        "present": 31,
+        "total": 38,
+        "missing_count": 7,
+        "missing_municipalities": [
+          "Malvik",
+          "Meråker",
+          "Namsskogan",
+          "Høylandet",
+          "Overhalla",
+          "Leka",
+          "Inderøy"
+        ]
+      }
+    }
+  }
+}

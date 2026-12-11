@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kulturanalyse Trøndelag – SSB KOSTRA 2020–2025</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Kunnskapsgrunnlag · Statusoversikt for kulturfeltet (Revidert kulturlov &sect; 4 · SSB KOSTRA &amp; KLASS)</span>
+      <h1>Kulturressurser, kulturskole og bibliotek i Trøndelags 38 kommuner</h1>
+      <p class="hero-lead">
+        En etterprøvbar, interaktiv prototyp på et kunnskapsgrunnlag for <strong>årlig statusoversikt og overordnede kulturpolitiske beslutninger</strong>
+        (jf. revidert kulturlov &sect;&sect; 2 a og 4). Viser hvordan kommunestørrelse, sentralitet og demografi påvirker
+        kulturbudsjetter, kulturskole, ventelister og folkebibliotek i hele Trøndelag (2020–2025/2026).
+      </p>
+      <div class="hero-meta" id="hero-meta">
+        <span>Datakilder: SSB tabell 13135, 14523, 14524, 11758, 11342, 07459 + KLASS sentralitet</span>
+        <span>Dekning: Alle 38 aktive kommuner i Trøndelag</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Seksjonsnavigasjon">
+    <div class="container nav-inner">
+      <div class="nav-links">
+        <a href="#hovedfunn">Hovedfunn</a>
+        <a href="#sammenhenger">Sammenhenger</a>
+        <a href="#sentralitet">Sentralitet</a>
+        <a href="#utvikling">Utvikling 2020–2025</a>
+        <a href="#kommuneprofil">Kommuneprofil</a>
+        <a href="#tabell">Alle 38 kommuner</a>
+        <a href="#metode">Metode &amp; datakvalitet</a>
+      </div>
+      <button class="btn-print" onclick="window.print()">Skriv ut / Lagre PDF</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. KPI & HOVEDFUNN -->
+    <section id="hovedfunn">
+      <div class="section-header">
+        <h2>Nøkkeltall for Trøndelag (2025)</h2>
+        <p>Sammenlignet med landsgjennomsnittet og demografisk utvikling 2020–2026.</p>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="findings-grid">
+        <article class="card finding-card">
+          <h3>1. Kulturskole-paradokset: Kø i sentrum, barnefall i distriktet</h3>
+          <p>
+            Trøndelag ligger langt over landssnittet på kulturskoledeltakelse (<strong>18,4 %</strong> mot <strong>12,9 %</strong> i landet).
+            Men internt i fylket går deltakelse og ventelister hver sin vei: mindre kommuner har høyest deltakelse
+            (<span class="num">&rho; = &minus;0,58</span>) og null venteliste, mens større/sentrale kommuner har størst ventelistepress
+            (<span class="num">&rho; = +0,66</span>).
+          </p>
+          <p>
+            Samtidig har kommunen med fylkets høyeste andel (Holtålen, 53,2 %) mistet <strong>24,7 %</strong> av barna 6–15 år siden 2020.
+            Selv om kulturskolen er kommunal, gir dette to tydelige regionale behov: <em>kapasitet og breddearenaer (DKS/UKM) der køen er lang</em>, og <em>interkommunale fagnettverk der kullene krymper</em>.
+          </p>
+        </article>
+
+        <article class="card finding-card warn">
+          <h3>2. «Mellomkommunenes skvis» i sentralitetsklasse 4</h3>
+          <p>
+            De syv mellomstore regionsenter- og omlandskommunene i klasse 4 (<strong>Steinkjer, Namsos, Levanger, Verdal, Orkland, Skaun og Inderøy</strong> – over 109 000 innbyggere)
+            ligger <strong>lavest av alle sentralitetsklasser</strong> i Trøndelag på både netto kulturutgifter per innbygger (median <strong>2 584 kr</strong>),
+            bibliotekbesøk (<strong>3,0</strong>) og kulturskoledeltakelse (<strong>15,8 %</strong>).
+          </p>
+          <p>
+            Distriktskommunene i klasse 6 bruker nesten dobbelt så mye per innbygger (median <strong>4 875 kr</strong>), sterkt påvirket av smådriftsulemper og kraftinntekter.
+          </p>
+        </article>
+
+        <article class="card finding-card navy">
+          <h3>3. Biblioteket leverer mye per krone – men tall krever definisjonssjekk</h3>
+          <p>
+            Trøndelag bruker <strong>mindre per innbygger på folkebibliotek enn landet</strong> (317 kr mot 366 kr i 2025),
+            men har høyere utlån (2,9 mot 2,6) og tilnærmet likt besøk (4,9 mot 5,0 – kraftig opp fra pandemiåret 2020).
+          </p>
+          <p>
+            Ekstremverdier i toppen (Meråker 24,9 og Tydal 21,8 besøk per innbygger) indikerer typisk <strong>kombinasjonsbibliotek (skole + folkebibliotek)</strong>,
+            og datakvalitetssjekken avdekket manglende 2025-tall i tre kommuner. Råtall må alltid tolkes lokalt før politiske konklusjoner trekkes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. INTERAKTIVT SPREDNINGSDIAGRAM -->
+    <section id="sammenhenger">
+      <div class="section-header">
+        <h2>Utforsk sammenhengene mellom Trøndelags 38 kommuner (2025)</h2>
+        <p>Velg analyseperspektiv under. Hold musepekeren over en kommune for detaljer, eller klikk for å åpne kommuneprofilen.</p>
+      </div>
+      <div class="card">
+        <div class="pill-group" id="scatter-tabs"></div>
+        <div class="legend" id="sentralitet-legend"></div>
+        <div class="chart-wrap" id="scatter-chart"></div>
+        <div class="chart-note" id="scatter-note"></div>
+      </div>
+    </section>
+
+    <!-- 3. SENTRALITETSKLASSER -->
+    <section id="sentralitet">
+      <div class="section-header">
+        <h2>By, regionsenter og distrikt: Median vs. gjennomsnitt etter sentralitetsklasse (2025)</h2>
+        <p>Her ser du både den typiske kommunen (<strong>median</strong>), <strong>gjennomsnittet</strong> og <strong>hver enkelt kommune</strong> – slik blir skjevheten fra kraftkommuner og ytterpunkter umiddelbart synlig.</p>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <h3 style="margin:0 0 0.35rem; font-size:1.05rem; color:var(--navy);">Slik drar kraftkommuner og ytterpunkter gjennomsnittet bort fra medianen</h3>
+        <p style="margin:0 0 0.75rem; font-size:0.86rem; color:var(--ink-muted);">
+          <strong>Søyle</strong> = median (typisk kommune) · <strong style="color:var(--amber);">Oransje rombe</strong> = gjennomsnitt · <strong>Prikker</strong> = enkeltkommuner (klikk for profil).
+        </p>
+        <div class="pill-group" id="sent-bar-tabs"></div>
+        <div class="chart-wrap" id="sent-bar-chart"></div>
+        <div class="chart-note" id="sent-bar-note"></div>
+      </div>
+      <div class="card">
+        <div class="table-scroll">
+          <table id="sentralitet-table">
+            <thead>
+              <tr>
+                <th class="left">Sentralitetsklasse</th>
+                <th>Komm.</th>
+                <th>Innb.</th>
+                <th>Kultur kr/innb</th>
+                <th>Bib. besøk</th>
+                <th>Kultursk. %</th>
+                <th>Venteliste %</th>
+                <th>Barn 6–15 (20–26)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Hvorfor bruke median i stedet for snitt?</strong> I klasse 6 ligger de fleste kommunene rundt 4 000–5 500 kr/innb, men kraftkommunene Raarvihke–Røyrvik (16 863 kr) og Tydal (12 215 kr) drar gjennomsnittet opp til 6 372 kr – nesten 1 500 kr over medianen (4 875 kr).
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TIDSUTVIKLING -->
+    <section id="utvikling">
+      <div class="section-header">
+        <h2>Utvikling 2020–2025: Trøndelag sammenlignet med hele landet</h2>
+        <p>Tidsserien starter i 2020 for å unngå brudd fra kommunesammenslåingene 1. januar 2020.</p>
+      </div>
+      <div class="card">
+        <div class="pill-group" id="trend-tabs"></div>
+        <div class="chart-wrap" id="trend-chart"></div>
+        <div class="chart-note" id="trend-note"></div>
+      </div>
+    </section>
+
+    <!-- 5. KOMMUNEPROFIL -->
+    <section id="kommuneprofil">
+      <div class="section-header">
+        <h2>Utforsk én kommune i dybden</h2>
+        <p>Sammenlign enkeltkommuner mot Trøndelag og landsgjennomsnittet, inkludert utvikling 2020–2025.</p>
+      </div>
+      <div class="card">
+        <div class="explorer-controls">
+          <label for="muni-select" style="font-weight:600; font-size:0.9rem;">Velg kommune:</label>
+          <select id="muni-select"></select>
+          <span style="font-size:0.82rem; color:var(--ink-soft); margin-left:0.25rem;">Hurtigvalg:</span>
+          <button class="quick-btn" data-code="5001">Trondheim</button>
+          <button class="quick-btn" data-code="5006">Steinkjer</button>
+          <button class="quick-btn" data-code="5026">Holtålen</button>
+          <button class="quick-btn" data-code="5053">Inderøy</button>
+          <button class="quick-btn" data-code="5038">Verdal</button>
+          <button class="quick-btn" data-code="5034">Meråker</button>
+          <button class="quick-btn" data-code="5043">Røyrvik</button>
+        </div>
+        <div id="muni-header" style="margin-bottom:0.85rem;"></div>
+        <div class="muni-stats-grid" id="muni-stats"></div>
+        <div class="chart-wrap" id="muni-trend-chart"></div>
+        <div id="muni-callout"></div>
+      </div>
+    </section>
+
+    <!-- 6. ALLE 38 KOMMUNER -->
+    <section id="tabell">
+      <div class="section-header">
+        <h2>Alle 38 kommuner i Trøndelag (2025)</h2>
+        <p>Klikk på kolonneoverskriftene for å sortere, eller klikk på en rad for å åpne kommunens detaljprofil. Manglende SSB-tall vises eksplisitt som «—».</p>
+      </div>
+      <div class="card">
+        <div class="table-controls">
+          <input type="search" id="table-search" placeholder="Søk på kommunenavn..." aria-label="Søk på kommunenavn">
+          <select id="table-kl-filter" aria-label="Filtrer på sentralitetsklasse">
+            <option value="all">Alle sentralitetsklasser (38)</option>
+            <option value="2">Klasse 2 – Storby (1)</option>
+            <option value="3">Klasse 3 – Omland/byregion (3)</option>
+            <option value="4">Klasse 4 – Regionsenter/mellom (7)</option>
+            <option value="5">Klasse 5 – Mindre sentral (14)</option>
+            <option value="6">Klasse 6 – Minst sentral (13)</option>
+          </select>
+          <span id="table-count" style="font-size:0.83rem; color:var(--ink-soft);"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="muni-table">
+            <thead>
+              <tr>
+                <th class="left sortable" data-col="kort_navn">Kommune</th>
+                <th class="sortable" data-col="sentralitetsklasse">Kl.</th>
+                <th class="sortable" data-col="folkemengde">Innb. (25)</th>
+                <th class="sortable" data-col="kultur_netto_per_innb_kr">Kultur kr/innb</th>
+                <th class="sortable" data-col="kultur_andel_drift_pct">Kultur % drift</th>
+                <th class="sortable" data-col="kulturskole_andel_6_15_pct">Kultursk. %</th>
+                <th class="sortable" data-col="kulturskole_venteliste_pct">Venteliste %</th>
+                <th class="sortable" data-col="bibliotek_besok_per_innb">Bib. besøk</th>
+                <th class="sortable" data-col="bibliotek_utlaan_per_innb">Bib. utlån</th>
+                <th class="sortable" data-col="bibliotek_arr_per_1000_innb">Bib. arr/1000</th>
+                <th class="sortable" data-col="barn_6_15_endring_2020_2026_pct">Barn 6–15 (20–26)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. METODE & DATAKVALITET -->
+    <section id="metode">
+      <div class="section-header">
+        <h2>Metode, datakvalitet og begrensninger</h2>
+        <p>Åpenhet om datagrunnlag, feilkilder og hva registerdata <em>ikke</em> måler er avgjørende i kunnskapsgrunnlag for beslutningstakere.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin:0 0 0.5rem; font-size:1rem; color:var(--navy);">Datadekning i 2025 (N = 38 kommuner)</h3>
+          <div class="table-scroll">
+            <table id="quality-table">
+              <thead>
+                <tr>
+                  <th class="left">Indikator</th>
+                  <th>Dekning 2025</th>
+                  <th class="left">Manglende kommuner</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p style="font-size:0.83rem; color:var(--ink-muted); margin-top:0.75rem;">
+            Kryssjekk mellom SSB tabell 11342 (folkemengde) og sum av ettårige alderskull i tabell 07459 viste
+            <strong id="crosscheck-mismatches">0</strong> avvik på tvers av 228 kommune-år.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 0.5rem; font-size:1rem; color:var(--navy);">Fem sentrale metodeforbehold</h3>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.89rem; color:var(--ink-muted);">
+            <li style="margin-bottom:0.45rem;"><strong>Kommunestruktur:</strong> Tidsserien starter i 2020 etter de store kommunesammenslåingene i Trøndelag, slik at grensene er 100 % sammenlignbare i hele perioden.</li>
+            <li style="margin-bottom:0.45rem;"><strong>Smådriftsulemper &amp; kraftinntekter:</strong> Høye utgifter per innbygger i små kommuner (f.eks. Røyrvik, Tydal) skyldes faste driftskostnader og kommuneøkonomi – ikke nødvendigvis større tilbudsbredde.</li>
+            <li style="margin-bottom:0.45rem;"><strong>Kombinasjonsbibliotek:</strong> Svært høye besøkstall per innbygger (Meråker, Tydal) oppstår ofte der skole- og folkebibliotek er samlokalisert og teller skoleelever som daglige besøkende.</li>
+            <li style="margin-bottom:0.45rem;"><strong>Nominelle kroner:</strong> KOSTRA-beløpene for 2020–2025 vises i løpende kroner; vekst i kr/innb inkluderer generell pris- og lønnsvekst (deflatering bør legges på ved realbudsjettanalyse).</li>
+            <li><strong>Hva som mangler i KOSTRA:</strong> Frivillighet, ideelle lag/foreninger, uformelle møteplasser og opplevd kvalitet.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem; border-left:4px solid var(--teal);">
+        <h3 style="margin:0 0 0.45rem; font-size:1rem; color:var(--navy);">Fra KOSTRA-grunnmur til årlig fylkeskommunal statusoversikt (revidert kulturlov)</h3>
+        <p style="margin:0 0 0.55rem; font-size:0.89rem; color:var(--ink-muted);">
+          Revidert kulturlov (1. juli 2025) krever en skriftlig oversikt over <strong>status og utviklingsbehov</strong> på kulturfeltet (&sect; 4),
+          samtidig som prinsippet om <strong>armlengdes avstand</strong> (&sect; 2 a) flytter politisk styring mot overordnede mål, strategier og budsjetter.
+          Denne nettsiden er bygget som en modulær første byggekloss som kan utvides direkte til et samlet kultur-dashboard ved å koble på:
+        </p>
+        <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--ink-muted);">
+          <li style="margin-bottom:0.35rem;"><strong>Fylkeskommunale virkemidler:</strong> Geografisk og tematisk fordeling av tilskuddsordninger, Den kulturelle skolesekken (DKS), Ung kultur møtes (UKM), Fylkesmusikerne og profesjonelle institusjoner.</li>
+          <li style="margin-bottom:0.35rem;"><strong>Bredde og ungdomsperspektiv:</strong> <em>Norsk kulturindeks</em> (Telemarksforsking) og <em>Ungdata</em> for å fange frivillighet, profesjonelt kulturliv og sosioøkonomiske barrierer for deltakelse.</li>
+          <li><strong>Kvalitativ forankring:</strong> Strukturerte innspill fra kommuner og kulturaktører som forklarer <em>årsakene</em> bak tallene før politiske prioriteringer i årlige statussaker.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Kulturanalyse Trøndelag</strong> · Reproduserbar Python-pipeline mot SSBs åpne PxWebApi &amp; KLASS API (CC BY 4.0 / NLOD).
+      Tallene er hentet direkte uten manuell etterbehandling; manglende verdier er bevart som <code>null</code>.
+      <span style="margin-left:0.5rem;">
+        <a href="https://github.com/Stranden1/trondelag-kulturanalyse" target="_blank" rel="noopener" style="color:var(--teal); font-weight:600; text-decoration:none;">Kildekode, metode &amp; beslutningsnotat (GitHub) &rarr;</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script src="data/dashboard_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

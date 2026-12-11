@@ -1,0 +1,121 @@
+{
+  "name": "Standard for sentralitet",
+  "id": 128,
+  "classificationType": "Klassifikasjon",
+  "lastModified": "2024-04-03T11:17:21.000+0000",
+  "description": "Sentralitet er en indeks med verdi for hver enkelt kommune. Fram til og med 2017 var indeksen basert kommunens beliggenhet i forhold til tettsteder og disse tettstedenes størrelse. Høyest sentralitet hadde kommunene med «landsdelssenter»-funksjoner og kommunene rundt disse. Sentraliteten hadde da fire hovednivåer, mellom 0 og 3. Fra og med 2018 ble det innført en ny standard for sentralitet, basert på nærhet til arbeidsplasser og servicefunksjoner, uten bruk av tettsteder i klassifiseringen. Her ligger sentraliteten mellom 0 (kun teoretisk mulig) og 1000. Disse verdiene er gruppert sammen til seks klasser. Den mest sentrale kommunen vil alltid ha verdi 1000 (Oslo) og de minst sentrale kommunen har verdier ned mot 300.",
+  "primaryLanguage": "nb",
+  "copyrighted": false,
+  "includeShortName": false,
+  "includeNotes": false,
+  "contactPerson": {
+    "name": "Høydahl, Even",
+    "email": "Even.Hoydahl@ssb.no",
+    "phone": ""
+  },
+  "owningSection": "320 - Seksjon for befolkningsstatistikk",
+  "statisticalUnits": [
+    "Region"
+  ],
+  "versions": [
+    {
+      "name": "Sentralitet 2008",
+      "id": 468,
+      "validFrom": "2008-01-01",
+      "validTo": "2018-01-01",
+      "lastModified": "2018-03-14T14:31:54.000+0000",
+      "published": [
+        "nb",
+        "nn",
+        "en"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://data.ssb.no/api/klass/v1/versions/468"
+        }
+      }
+    },
+    {
+      "name": "Sentralitet 1994-10",
+      "id": 469,
+      "validFrom": "1994-10-27",
+      "validTo": "2008-01-01",
+      "lastModified": "2016-10-07T12:16:43.000+0000",
+      "published": [
+        "nb",
+        "nn",
+        "en"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://data.ssb.no/api/klass/v1/versions/469"
+        }
+      }
+    },
+    {
+      "name": "Sentralitet 2020",
+      "id": 1427,
+      "validFrom": "2020-01-01",
+      "lastModified": "2024-03-25T13:03:15.000+0000",
+      "published": [
+        "nb",
+        "nn",
+        "en"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://data.ssb.no/api/klass/v1/versions/1427"
+        }
+      }
+    },
+    {
+      "name": "Sentralitet 2018",
+      "id": 1430,
+      "validFrom": "2018-01-01",
+      "validTo": "2020-01-01",
+      "lastModified": "2020-11-19T08:41:27.000+0000",
+      "published": [
+        "nb"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://data.ssb.no/api/klass/v1/versions/1430"
+        }
+      }
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "https://data.ssb.no/api/klass/v1/classifications/128"
+    },
+    "codes": {
+      "href": "https://data.ssb.no/api/klass/v1/classifications/128/codes{?from=<yyyy-MM-dd>,to=<yyyy-MM-dd>,csvSeparator,level,selectCodes,presentationNamePattern}",
+      "templated": true
+    },
+    "codesAt": {
+      "href": "https://data.ssb.no/api/klass/v1/classifications/128/codesAt{?date=<yyyy-MM-dd>,csvSeparator,level,selectCodes,presentationNamePattern}",
+      "templated": true
+    },
+    "variant": {
+      "href": "https://data.ssb.no/api/klass/v1/classifications/128/variant{?variantName,from=<yyyy-MM-dd>,to=<yyyy-MM-dd>,csvSeparator,level,selectCodes,presentationNamePattern}",
+      "templated": true
+    },
+    "variantAt": {
+      "href": "https://data.ssb.no/api/klass/v1/classifications/128/variantAt{?variantName,date=<yyyy-MM-dd>,csvSeparator,level,selectCodes,presentationNamePattern}",
+      "templated": true
+    },
+    "corresponds": {
+      "href": "https://data.ssb.no/api/klass/v1/classifications/128/corresponds{?targetClassificationId,from=<yyyy-MM-dd>,to=<yyyy-MM-dd>,csvSeparator}",
+      "templated": true
+    },
+    "correspondsAt": {
+      "href": "https://data.ssb.no/api/klass/v1/classifications/128/correspondsAt{?targetClassificationId,date=<yyyy-MM-dd>,csvSeparator}",
+      "templated": true
+    },
+    "changes": {
+      "href": "https://data.ssb.no/api/klass/v1/classifications/128/changes{?from=<yyyy-MM-dd>,to=<yyyy-MM-dd>,csvSeparator}",
+      "templated": true
+    }
+  },
+  "classificationFamilyId": 15
+}
