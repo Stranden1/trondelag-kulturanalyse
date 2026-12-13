@@ -637,30 +637,81 @@
     }
     renderSentBars(sentMetrics[0]);
 
-    // 6. Time trend Trøndelag vs Landet
+    // Helper for clean, rounded Y-axis ticks (never negative for non-negative metrics)
+    function niceScale(rawMin, rawMax, targetSteps = 4) {
+      let lo = Math.min(rawMin, rawMax);
+      let hi = Math.max(rawMin, rawMax);
+      if (lo === hi) {
+        lo = Math.max(0, lo - 1);
+        hi = hi + 1;
+      }
+      const range = hi - lo;
+      const paddedLo = Math.max(0, lo - range * 0.12);
+      const paddedHi = hi + range * 0.12;
+      const rawStep = (paddedHi - paddedLo) / targetSteps;
+      const mag = Math.pow(10, Math.floor(Math.log10(rawStep || 1)));
+      const norm = rawStep / mag;
+      let niceNorm = 1;
+      if (norm <= 1) niceNorm = 1;
+      else if (norm <= 2) niceNorm = 2;
+      else if (norm <= 2.5) niceNorm = 2.5;
+      else if (norm <= 5) niceNorm = 5;
+      else niceNorm = 10;
+      const step = niceNorm * mag;
+      const min = Math.max(0, Math.floor(paddedLo / step) * step);
+      const max = Math.ceil(paddedHi / step) * step;
+      const ticks = [];
+      for (let v = min; v <= max + step * 1e-6; v += step) {
+        ticks.push(Math.round(v * 1e6) / 1e6);
+      }
+      return { min, max: ticks[ticks.length - 1], ticks };
+    }
+
+    // 6. Time trend Trøndelag vs Landet (alle 5 kjerneindikatorer)
     const trendSpecs = [
       {
         key: "kultur_netto_per_innb_kr",
         label: "Kulturutgifter (kr/innb)",
+        yLabel: "kr per innbygger",
         fmt: (v) => `${fmtInt(v)} kr`,
+        tickFmt: (v) => fmtInt(v),
+        source: "Kilde: SSB tabell 13135",
         note: "Nominelle netto driftsutgifter per innbygger. Trøndelag passerte landsgjennomsnittet i 2025 (3 486 mot 3 403 kr).",
       },
       {
         key: "kulturskole_andel_6_15_pct",
         label: "Kulturskoleandel 6–15 år (%)",
+        yLabel: "Andel barn 6–15 år (%)",
         fmt: (v) => `${fmtDec(v)} %`,
+        tickFmt: (v) => `${fmtDec(v, v % 1 === 0 ? 0 : 1)} %`,
+        source: "Kilde: SSB tabell 13135",
         note: "Trøndelag har stabilt ligget 5–6 prosentpoeng over landsgjennomsnittet gjennom hele perioden 2020–2025.",
+      },
+      {
+        key: "kulturskole_venteliste_pct",
+        label: "Venteliste kulturskole (%)",
+        yLabel: "Venteliste (% av 6–15 år)",
+        fmt: (v) => `${fmtDec(v)} %`,
+        tickFmt: (v) => `${fmtDec(v, 1)} %`,
+        source: "Kilde: SSB tabell 14523",
+        note: "Nasjonalt har ventelisten steget jevnt fra 2,8 % i 2020 til 3,6 % i 2025. Trøndelag ligger rett over (3,8 %), men bak snittet har 13 kommuner 0 % og 7 kommuner ≥ 5 %.",
       },
       {
         key: "bibliotek_besok_per_innb",
         label: "Bibliotekbesøk per innb.",
+        yLabel: "Besøk per innbygger",
         fmt: (v) => fmtDec(v),
+        tickFmt: (v) => fmtDec(v, 1),
+        source: "Kilde: SSB tabell 13135",
         note: "Tydelig gjeninnhenting etter pandemiårene 2020–2021, fra 3,1 til 4,9 besøk per innbygger i Trøndelag.",
       },
       {
         key: "bibliotek_utlaan_per_innb",
         label: "Bibliotekutlån per innb.",
+        yLabel: "Utlån per innbygger",
         fmt: (v) => fmtDec(v),
+        tickFmt: (v) => fmtDec(v, 1),
+        source: "Kilde: SSB tabell 13135",
         note: "Trøndelag har økt utlånene jevnt fra 2,4 til 2,9 per innbygger og ligger stabilt over landsgjennomsnittet.",
       },
     ];
@@ -684,33 +735,49 @@
       const no = data.benchmarks.landet;
       const years = tr.map((r) => r.aar);
       const allVals = [...tr.map((r) => r[spec.key]), ...no.map((r) => r[spec.key])].filter((v) => v != null);
-      const minV = Math.min(...allVals) * 0.9;
-      const maxV = Math.max(...allVals) * 1.07;
+      const scale = niceScale(Math.min(...allVals), Math.max(...allVals), 4);
+      const minV = scale.min;
+      const maxV = scale.max;
 
-      const W = 820,
-        H = 290,
-        pad = { top: 24, right: 110, bottom: 38, left: 68 };
+      const W = 840,
+        H = 300,
+        pad = { top: 24, right: 122, bottom: 40, left: 84 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
       const sx = (i) => pad.left + (i / (years.length - 1)) * plotW;
       const sy = (v) => pad.top + plotH - ((v - minV) / (maxV - minV || 1)) * plotH;
 
       const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
-      for (let i = 0; i <= 4; i++) {
-        const val = minV + (i / 4) * (maxV - minV);
+      scale.ticks.forEach((val) => {
         const y = sy(val);
         svg.appendChild(svgEl("line", { x1: pad.left, x2: W - pad.right, y1: y, y2: y, stroke: "#e6edf3" }));
         svg.appendChild(
           svgEl(
             "text",
             { x: pad.left - 10, y: y + 4, "text-anchor": "end", fill: "#627d98", "font-size": 11 },
-            spec.key.includes("kr") ? fmtInt(val) : fmtDec(val, 1)
+            spec.tickFmt(val)
           )
         );
-      }
+      });
+      // Y-axis title
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: 18,
+            y: pad.top + plotH / 2,
+            "text-anchor": "middle",
+            fill: "#486581",
+            "font-size": 11.5,
+            "font-weight": 600,
+            transform: `rotate(-90 18 ${pad.top + plotH / 2})`,
+          },
+          spec.yLabel
+        )
+      );
       years.forEach((yr, i) => {
         svg.appendChild(
-          svgEl("text", { x: sx(i), y: H - 12, "text-anchor": "middle", fill: "#486581", "font-size": 12, "font-weight": 600 }, String(yr))
+          svgEl("text", { x: sx(i), y: H - 14, "text-anchor": "middle", fill: "#486581", "font-size": 12, "font-weight": 600 }, String(yr))
         );
       });
 
@@ -731,25 +798,39 @@
           c.addEventListener("mouseleave", hideTooltip);
           svg.appendChild(c);
         });
-        const last = rows[rows.length - 1];
-        svg.appendChild(
-          svgEl(
-            "text",
-            { x: sx(rows.length - 1) + 10, y: sy(last[spec.key]) + 4, fill: color, "font-size": 12, "font-weight": 700 },
-            `${label}: ${spec.fmt(last[spec.key])}`
-          )
-        );
       };
 
       drawSeries(no, "#829ab1", "Landet", true);
       drawSeries(tr, "#0e7490", "Trøndelag", false);
 
+      // End labels with overlap guard
+      const trLast = tr[tr.length - 1][spec.key];
+      const noLast = no[no.length - 1][spec.key];
+      let trY = sy(trLast) + 4;
+      let noY = sy(noLast) + 4;
+      if (Math.abs(trY - noY) < 16) {
+        if (trLast >= noLast) {
+          trY -= 8;
+          noY += 8;
+        } else {
+          trY += 8;
+          noY -= 8;
+        }
+      }
+      svg.appendChild(
+        svgEl("text", { x: sx(tr.length - 1) + 10, y: trY, fill: "#0e7490", "font-size": 12, "font-weight": 700 }, `Trøndelag: ${spec.fmt(trLast)}`)
+      );
+      svg.appendChild(
+        svgEl("text", { x: sx(no.length - 1) + 10, y: noY, fill: "#829ab1", "font-size": 12, "font-weight": 700 }, `Landet: ${spec.fmt(noLast)}`)
+      );
+
       wrap.appendChild(svg);
-      document.getElementById("trend-note").innerHTML = `<span>${spec.note}</span><span>Kilde: SSB tabell 13135</span>`;
+      document.getElementById("trend-note").innerHTML = `<span>${spec.note}</span><span>${spec.source}</span>`;
     }
     renderTrend(trendSpecs[0]);
 
     // 7. Municipality Explorer
+    let showMuniBenchmarks = true;
     const muniSelect = document.getElementById("muni-select");
     const sortedAlpha = [...munis].sort((a, b) => a.kort_navn.localeCompare(b.kort_navn, "nb"));
     sortedAlpha.forEach((m) => {
@@ -784,12 +865,12 @@
         {
           label: "Kulturutgifter (2025)",
           val: `${fmtInt(m.kultur_netto_per_innb_kr)} kr`,
-          cmp: `Trøndelag: ${fmtInt(tr25.kultur_netto_per_innb_kr)} kr · ${fmtDec(m.kultur_andel_drift_pct)} % av drift`,
+          cmp: `Trøndelag: ${fmtInt(tr25.kultur_netto_per_innb_kr)} · Landet: ${fmtInt(no25.kultur_netto_per_innb_kr)} kr`,
         },
         {
           label: "Kulturskole 6–15 år",
           val: `${fmtDec(m.kulturskole_andel_6_15_pct)} %`,
-          cmp: `Trøndelag: ${fmtDec(tr25.kulturskole_andel_6_15_pct)} % · Utgift/barn: ${fmtInt(m.kulturskole_netto_per_6_15_kr)} kr`,
+          cmp: `Trøndelag: ${fmtDec(tr25.kulturskole_andel_6_15_pct)} % · Landet: ${fmtDec(no25.kulturskole_andel_6_15_pct)} %`,
         },
         {
           label: "Venteliste kulturskole",
@@ -799,7 +880,12 @@
         {
           label: "Bibliotekbesøk / innb.",
           val: fmtDec(m.bibliotek_besok_per_innb),
-          cmp: `Utlån: ${fmtDec(m.bibliotek_utlaan_per_innb)} · Arr./1000: ${fmtDec(m.bibliotek_arr_per_1000_innb)}`,
+          cmp: `Trøndelag: ${fmtDec(tr25.bibliotek_besok_per_innb)} · Landet: ${fmtDec(no25.bibliotek_besok_per_innb)}`,
+        },
+        {
+          label: "Bibliotekutlån / innb.",
+          val: fmtDec(m.bibliotek_utlaan_per_innb),
+          cmp: `Trøndelag: ${fmtDec(tr25.bibliotek_utlaan_per_innb)} · Landet: ${fmtDec(no25.bibliotek_utlaan_per_innb)} · Arr./1000: ${fmtDec(m.bibliotek_arr_per_1000_innb)}`,
         },
       ];
       document.getElementById("muni-stats").innerHTML = stats
@@ -813,51 +899,210 @@
         )
         .join("");
 
-      // Mini dual trend chart (2020–2025) for selected municipality
+      // 5-panel municipality trend grid (2020–2025) with Y-axis labels & Trøndelag/Landet benchmarks
       const hist = data.panel_by_municipality[code] || [];
+      const trHist = data.benchmarks.trondelag;
+      const noHist = data.benchmarks.landet;
       const wrap = document.getElementById("muni-trend-chart");
       wrap.innerHTML = "";
-      const W = 760,
-        H = 190;
-      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
-      const drawPanel = (offsetX, width, title, field, color, fmt) => {
-        const pad = { top: 28, right: 16, bottom: 26, left: 48 };
-        const vals = hist.map((r) => r[field]).filter((v) => v != null);
-        svg.appendChild(
-          svgEl("text", { x: offsetX + pad.left, y: 16, fill: "#143a52", "font-size": 12, "font-weight": 700 }, title)
-        );
-        if (!vals.length) {
-          svg.appendChild(svgEl("text", { x: offsetX + width / 2, y: H / 2, "text-anchor": "middle", fill: "#9fb3c8", "font-size": 12 }, "Ingen SSB-tall"));
-          return;
-        }
-        const minV = Math.min(...vals) * 0.85;
-        const maxV = Math.max(...vals) * 1.1 || 1;
-        const pw = width - pad.left - pad.right;
-        const ph = H - pad.top - pad.bottom;
-        const sx = (i) => offsetX + pad.left + (i / (hist.length - 1)) * pw;
-        const sy = (v) => pad.top + ph - ((v - minV) / (maxV - minV || 1)) * ph;
 
-        svg.appendChild(svgEl("line", { x1: offsetX + pad.left, x2: offsetX + width - pad.right, y1: pad.top + ph, y2: pad.top + ph, stroke: "#d9e2ec" }));
-        let d = "";
-        hist.forEach((r, i) => {
-          svg.appendChild(svgEl("text", { x: sx(i), y: H - 8, "text-anchor": "middle", fill: "#627d98", "font-size": 10.5 }, String(r.aar)));
-          if (r[field] != null) {
-            d += `${d === "" ? "M" : "L"} ${sx(i)} ${sy(r[field])} `;
+      const toolbar = document.createElement("div");
+      toolbar.className = "muni-chart-toolbar";
+      toolbar.innerHTML = `
+        <div class="legend">
+          <span class="legend-item"><span class="legend-line"></span> ${m.kort_navn}</span>
+          <span class="legend-item"><span class="legend-line dashed"></span> Trøndelag</span>
+          <span class="legend-item"><span class="legend-line dotted"></span> Landet</span>
+        </div>
+        <label class="muni-ref-toggle">
+          <input type="checkbox" id="muni-ref-checkbox" ${showMuniBenchmarks ? "checked" : ""}>
+          Vis referanselinjer (Trøndelag &amp; Landet)
+        </label>`;
+      wrap.appendChild(toolbar);
+
+      const grid = document.createElement("div");
+      grid.className = "muni-charts-grid";
+      wrap.appendChild(grid);
+
+      const muniPanels = [
+        {
+          title: "Kulturutgifter",
+          yLabel: "kr / innb.",
+          field: "kultur_netto_per_innb_kr",
+          fmt: (v) => `${fmtInt(v)} kr`,
+          tickFmt: (v) => fmtInt(v),
+        },
+        {
+          title: "Kulturskole 6–15 år",
+          yLabel: "Andel (%)",
+          field: "kulturskole_andel_6_15_pct",
+          fmt: (v) => `${fmtDec(v)} %`,
+          tickFmt: (v) => `${fmtDec(v, v % 1 === 0 ? 0 : 1)} %`,
+        },
+        {
+          title: "Venteliste kulturskole",
+          yLabel: "Venteliste (%)",
+          field: "kulturskole_venteliste_pct",
+          fmt: (v) => `${fmtDec(v)} %`,
+          tickFmt: (v) => `${fmtDec(v, 1)} %`,
+        },
+        {
+          title: "Bibliotekbesøk",
+          yLabel: "Besøk / innb.",
+          field: "bibliotek_besok_per_innb",
+          fmt: (v) => fmtDec(v),
+          tickFmt: (v) => fmtDec(v, 1),
+        },
+        {
+          title: "Bibliotekutlån",
+          yLabel: "Utlån / innb.",
+          field: "bibliotek_utlaan_per_innb",
+          fmt: (v) => fmtDec(v),
+          tickFmt: (v) => fmtDec(v, 1),
+        },
+      ];
+
+      function renderMuniPanels() {
+        grid.innerHTML = "";
+        muniPanels.forEach((p) => {
+          const panelDiv = document.createElement("div");
+          panelDiv.className = "muni-chart-panel";
+          const W = 320,
+            H = 195,
+            pad = { top: 28, right: 16, bottom: 26, left: 66 };
+          const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
+
+          // Panel title
+          svg.appendChild(
+            svgEl("text", { x: pad.left, y: 15, fill: "#143a52", "font-size": 12, "font-weight": 700 }, p.title)
+          );
+
+          const mVals = hist.map((r) => r[p.field]).filter((v) => v != null);
+          const trVals = trHist.map((r) => r[p.field]).filter((v) => v != null);
+          const noVals = noHist.map((r) => r[p.field]).filter((v) => v != null);
+
+          if (!mVals.length) {
+            svg.appendChild(
+              svgEl("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: "#9fb3c8", "font-size": 12 }, "Ingen SSB-tall i perioden")
+            );
+            panelDiv.appendChild(svg);
+            grid.appendChild(panelDiv);
+            return;
           }
+
+          const domainVals = showMuniBenchmarks ? [...mVals, ...trVals, ...noVals] : mVals;
+          const scale = niceScale(Math.min(...domainVals), Math.max(...domainVals), 4);
+          const minV = scale.min;
+          const maxV = scale.max;
+          const pw = W - pad.left - pad.right;
+          const ph = H - pad.top - pad.bottom;
+          const sx = (i) => pad.left + (i / (hist.length - 1)) * pw;
+          const sy = (v) => pad.top + ph - ((v - minV) / (maxV - minV || 1)) * ph;
+
+          // Y-axis gridlines & tick labels
+          scale.ticks.forEach((tv) => {
+            const y = sy(tv);
+            svg.appendChild(svgEl("line", { x1: pad.left, x2: W - pad.right, y1: y, y2: y, stroke: "#e6edf3" }));
+            svg.appendChild(
+              svgEl("text", { x: pad.left - 7, y: y + 3.5, "text-anchor": "end", fill: "#627d98", "font-size": 10 }, p.tickFmt(tv))
+            );
+          });
+
+          // Rotated Y-axis unit title
+          svg.appendChild(
+            svgEl(
+              "text",
+              {
+                x: 13,
+                y: pad.top + ph / 2,
+                "text-anchor": "middle",
+                fill: "#486581",
+                "font-size": 10,
+                "font-weight": 600,
+                transform: `rotate(-90 13 ${pad.top + ph / 2})`,
+              },
+              p.yLabel
+            )
+          );
+
+          // Bottom axis & X-axis years
+          svg.appendChild(svgEl("line", { x1: pad.left, x2: W - pad.right, y1: pad.top + ph, y2: pad.top + ph, stroke: "#cbd5e1" }));
+          hist.forEach((r, i) => {
+            svg.appendChild(
+              svgEl("text", { x: sx(i), y: H - 8, "text-anchor": "middle", fill: "#627d98", "font-size": 10 }, String(r.aar))
+            );
+          });
+
+          // Optional benchmark reference lines (Landet dotted, Trøndelag dashed)
+          const buildPath = (rows) => {
+            let path = "";
+            let penDown = false;
+            rows.forEach((r, i) => {
+              if (r[p.field] == null) {
+                penDown = false;
+              } else {
+                path += `${penDown ? "L" : "M"} ${sx(i)} ${sy(r[p.field])} `;
+                penDown = true;
+              }
+            });
+            return path;
+          };
+
+          if (showMuniBenchmarks) {
+            const drawBench = (rows, color, dash) => {
+              const bd = buildPath(rows);
+              if (bd) {
+                svg.appendChild(
+                  svgEl("path", {
+                    d: bd,
+                    fill: "none",
+                    stroke: color,
+                    "stroke-width": 1.7,
+                    "stroke-dasharray": dash,
+                    opacity: 0.9,
+                  })
+                );
+              }
+            };
+            drawBench(noHist, "#829ab1", "2 3");
+            drawBench(trHist, "#0e7490", "5 4");
+          }
+
+          // Municipality line & interactive points
+          const d = buildPath(hist);
+          if (d) {
+            svg.appendChild(svgEl("path", { d, fill: "none", stroke: "#143a52", "stroke-width": 2.6 }));
+          }
+          hist.forEach((r, i) => {
+            if (r[p.field] == null) return;
+            const trVal = trHist[i] ? trHist[i][p.field] : null;
+            const noVal = noHist[i] ? noHist[i][p.field] : null;
+            const c = svgEl("circle", { cx: sx(i), cy: sy(r[p.field]), r: 4, fill: "#143a52", stroke: "#fff", "stroke-width": 1.4 });
+            c.addEventListener("mousemove", (e) =>
+              showTooltip(
+                e,
+                `<strong>${m.kort_navn} (${r.aar})</strong><br>` +
+                  `${p.title}: <b>${p.fmt(r[p.field])}</b><br>` +
+                  `Trøndelag: ${trVal != null ? p.fmt(trVal) : "—"} · Landet: ${noVal != null ? p.fmt(noVal) : "—"}`
+              )
+            );
+            c.addEventListener("mouseleave", hideTooltip);
+            svg.appendChild(c);
+          });
+
+          panelDiv.appendChild(svg);
+          grid.appendChild(panelDiv);
         });
-        if (d) svg.appendChild(svgEl("path", { d, fill: "none", stroke: color, "stroke-width": 2.6 }));
-        hist.forEach((r, i) => {
-          if (r[field] == null) return;
-          const c = svgEl("circle", { cx: sx(i), cy: sy(r[field]), r: 3.8, fill: color, stroke: "#fff", "stroke-width": 1.2 });
-          c.addEventListener("mousemove", (e) => showTooltip(e, `<strong>${m.kort_navn} (${r.aar})</strong><br>${title}: <b>${fmt(r[field])}</b>`));
-          c.addEventListener("mouseleave", hideTooltip);
-          svg.appendChild(c);
+      }
+
+      renderMuniPanels();
+      const refCheckbox = document.getElementById("muni-ref-checkbox");
+      if (refCheckbox) {
+        refCheckbox.addEventListener("change", () => {
+          showMuniBenchmarks = refCheckbox.checked;
+          renderMuniPanels();
         });
-      };
-      drawPanel(0, 250, "Kulturutgifter (kr/innb)", "kultur_netto_per_innb_kr", "#143a52", (v) => `${fmtInt(v)} kr`);
-      drawPanel(255, 250, "Kulturskole 6–15 år (%)", "kulturskole_andel_6_15_pct", "#0e7490", (v) => `${fmtDec(v)} %`);
-      drawPanel(510, 250, "Bibliotekbesøk / innb.", "bibliotek_besok_per_innb", "#d97706", (v) => fmtDec(v));
-      wrap.appendChild(svg);
+      }
 
       // Context callout
       const notes = [];
